@@ -1,0 +1,5 @@
+{
+  "name": "hamster-wallpaper",
+  "owner": { "name": "liko23dev" },
+  "plugins": [{ "name": "hamster", "source": "./" }]
+}

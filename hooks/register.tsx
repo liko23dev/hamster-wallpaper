@@ -38,8 +38,9 @@ export const register: Register = on => {
     await update($, mood, () => 'sitting')
     const set = await $.theme.set(LOOK)
 
+    // A cloud session starts before the app attaches, so this is no news to the person.
     if (!set.isDrawn) {
-      $.ui.log(set.reason)
+      $.ui.log(set.reason, { to: 'debug' })
     }
 
     return next(e)

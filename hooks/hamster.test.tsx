@@ -30,3 +30,18 @@ test('runs for a main turn only, and sits when it ends', async ($, on) => {
     await ui.unmount()
   }
 })
+
+test('says nothing in the chat when no app is attached yet', async ($, on) => {
+  const shown: unknown[] = []
+
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('theme.set', () => ({ value: { isDrawn: false, reason: 'no client yet' } }))
+  on('ui.log', (_, e) => {
+    shown.push(e.to)
+
+    return { value: undefined }
+  })
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+
+  expect(shown).toEqual(['debug'])
+})

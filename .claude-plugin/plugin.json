@@ -1,1 +1,1 @@
-{ "name": "hamster", "version": "0.1.0", "description": "A hamster wallpaper: sitting in its wheel by moonlight while Claude is idle, running under a warm lamp while Claude works", "types": "./types/index.d.ts" }
+{ "name": "hamster", "version": "0.1.1", "description": "A hamster wallpaper: sitting in its wheel by moonlight while Claude is idle, running under a warm lamp while Claude works", "types": "./types/index.d.ts" }
